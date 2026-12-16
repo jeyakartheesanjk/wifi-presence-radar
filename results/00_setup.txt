@@ -1,0 +1,31 @@
+# 00 · setup (2026-12-04)
+$ sw_vers -productVersion
+27.3
+$ uname -m
+arm64
+$ rustc --version
+rustc 1.96.0 (ac68faa20 2026-05-25)
+$ cargo --version
+cargo 1.96.0 (30a34c682 2026-05-25)
+$ python3 --version
+Python 3.14.0
+# dataset: huggingface.co/datasets/JessicaSanson/Wi-Fi_Monostatic_Human_Sensing_CSI_Intel (CC BY 4.0), files and sizes from the HF API:
+        2675 bytes  .gitattributes
+   392048002 bytes  Breathing_HP/csi.csv
+        6598 bytes  README.md
+       20524 bytes  walking_HP/2D-FFT-combined_range_doppler_labels_wifi.pdf
+      264930 bytes  walking_HP/2D-FFT-combined_range_doppler_labels_wifi.png
+       28057 bytes  walking_HP/RFDS-combined_range_doppler_labels.pdf
+      277127 bytes  walking_HP/RFDS-combined_range_doppler_labels.png
+   269067598 bytes  walking_HP/csi.csv
+         951 bytes  walking_HP/labels.csv
+       23797 bytes  walking_LENOVO/2D-FFT-combined_range_doppler_labels_wifi.pdf
+      314175 bytes  walking_LENOVO/2D-FFT-combined_range_doppler_labels_wifi.png
+       28754 bytes  walking_LENOVO/RFDS-combined_range_doppler_labels.pdf
+      333514 bytes  walking_LENOVO/RFDS-combined_range_doppler_labels.png
+   271452147 bytes  walking_LENOVO/csi.csv
+         951 bytes  walking_LENOVO/labels.csv
+# downloaded 2026-12-04, sha256:
+d393698cf3a2a0e1a552efa47872f5abf1a5dc6ea179b9200db4250c8a09c132  Breathing_HP/csi.csv
+2177bda70af39e60e80fc2cd09c03b717c50510e6c047258f57742a52ab8b482  walking_HP/csi.csv
+2b6e89997c3537c19f093cd120548ef1139519f13be1161c33da25e9f6e73622  walking_LENOVO/csi.csv

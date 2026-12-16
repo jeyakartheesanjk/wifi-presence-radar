@@ -1,0 +1,46 @@
+$ time ./run_all.sh      # dataset already downloaded, crates already built
+== 1. download the sample dataset (about 934 MB) if it is not there yet
+== 2. inspect the real files (header, timestamps, zero subcarriers, label frame rate)
+== 3. V1: the script's normalizer + analyzer (with FIX 1 and FIX 2, see README)
+Wrote 8227 frames to data/walking.csv
+Wrote 11971 frames to data/breathing.csv
+Wrote 8443 frames to data/walking_lenovo.csv
+    Finished `release` profile [optimized] target(s) in 0.20s
+== 4. V2: range-Doppler with RustFFT, reading the complex CSI directly
+    Finished `release` profile [optimized] target(s) in 0.05s
+== 5. calibrate on the HP laptop, test on the Lenovo laptop
+# 20 · evaluation: calibrate on walking_HP, test unchanged on walking_LENOVO and Breathing_HP
+# ground truth = the dataset's labels.csv, looked up by time; thresholds = best balanced accuracy on HP only
+
+## V1 · the script's motion score (mean |diff| / mean amplitude, 64 subcarriers, window 100)
+  HP     (none) n=19 median 0.0207 | sit n=133 median 0.0202 | stand_up n=28 median 0.0246 | zones 1-8 n=121 median 0.0210 | out n=11 median 0.0207 | stand_down n=14 median 0.0331
+  LENOVO (none) n=21 median 0.0541 | sit n=158 median 0.0567 | stand_up n=17 median 0.0614 | zones 1-8 n=102 median 0.0550 | out n=19 median 0.0530 | stand_down n=17 median 0.0560
+  BREATH breathing n=475 median 0.0222
+  the script's own MOVEMENT threshold 0.08 on HP: sensitivity 0/121 (0%), specificity 133/133 (100%), balanced 50%
+  MOVEMENT calibrated on HP: score >= 0.02024
+    HP     sensitivity 120/121 (99%), specificity 71/133 (53%), balanced 76%   <- same data it was tuned on
+    LENOVO sensitivity 102/102 (100%), specificity 0/158 (0%), balanced 50%   <- held-out laptop
+    BREATH still person flagged as movement: 452/475 (95%)
+  PRESENCE calibrated on HP: score >= 0.02117
+    HP     sensitivity 131/296 (44%), specificity 11/11 (100%), balanced 72%
+    LENOVO sensitivity 294/294 (100%), specificity 0/19 (0%), balanced 50%
+
+## V2 · range-Doppler peak (dB over the range bin's Doppler median) and its speed
+  PRESENCE calibrated on HP: peak >= 12.06 dB
+    HP     sensitivity 276/296 (93%), specificity 11/11 (100%), balanced 97%
+    LENOVO sensitivity 285/295 (97%), specificity 14/20 (70%), balanced 83%
+    BREATH still person detected as present: 454/474 (96%)
+  MOVEMENT calibrated on HP: present AND |v| >= 0.139 m/s
+    HP     sensitivity 100/122 (82%), specificity 130/130 (100%), balanced 91%   <- same data it was tuned on
+    LENOVO sensitivity 95/101 (94%), specificity 160/160 (100%), balanced 97%   <- held-out laptop
+    BREATH still person flagged as movement: 72/474 (15%)
+  RANGE HP     mean error 0.80 m, within 1 m 91/122; direction away 77/81, back 39/41
+  RANGE LENOVO mean error 0.85 m, within 1 m 68/101; direction away 59/61, back 40/40
+
+# caveats: 2 walking sessions, 2 subjects, 2 laptops, 1 breathing session. 'out' has only 11 + 20 windows, and nobody recorded an empty room. Windows overlap (step 25 of 128), so they are not independent.
+wrote 09_csi_snapshot.json: 179432 bytes
+done: see ../results/
+real 57.89
+user 53.92
+sys 1.41
+[exit 0]

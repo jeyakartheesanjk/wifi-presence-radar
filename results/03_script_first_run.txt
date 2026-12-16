@@ -1,0 +1,46 @@
+$ time python3 scripts/normalize_csi.py --input …/walking_HP/csi.csv --output data/walking.csv --subcarriers 64
+Wrote 8227 frames to data/walking.csv
+real 11.57
+user 10.31
+sys 0.18
+[exit 0]
+$ time python3 scripts/normalize_csi.py --input …/Breathing_HP/csi.csv --output data/breathing.csv --subcarriers 64
+Wrote 11971 frames to data/breathing.csv
+real 16.19
+user 14.81
+sys 0.25
+[exit 0]
+$ time python3 scripts/normalize_csi.py --input …/walking_LENOVO/csi.csv --output data/walking_lenovo.csv --subcarriers 64
+Wrote 8443 frames to data/walking_lenovo.csv
+real 11.85
+user 10.57
+sys 0.19
+[exit 0]
+$ head -n 3 data/walking.csv | cut -c1-160
+timestamp_ms,amp_0,amp_1,amp_2,amp_3,amp_4,amp_5,amp_6,amp_7,amp_8,amp_9,amp_10,amp_11,amp_12,amp_13,amp_14,amp_15,amp_16,amp_17,amp_18,amp_19,amp_20,amp_21,amp
+11/06/2025 13:43:22.208,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,5791.74178574,5829.14202980,5847.39714684,5838.28292702,5986.32778247,
+11/06/2025 13:43:22.211,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,5786.61895488,5664.47310879,5839.12217815,5732.48653878,5981.09847575,
+$ cargo run --release -- --input data/walking.csv --window 100 --step 25
+JK WI-FI SENSE — OFFLINE CSI ANALYZER
+Input: "data/walking.csv"
+Window: 100 | Step: 25
+------------------------------------------------------
+Error: Invalid CSV row
+
+Caused by:
+    CSV deserialize error: record 1 (line: 1, byte: 451): field 0: invalid digit found in string
+[exit 1]
+# FIX 1 applied (normalizer writes unix ms)
+$ head -n 2 data/walking.csv | cut -c1-90
+timestamp_ms,amp_0,amp_1,amp_2,amp_3,amp_4,amp_5,amp_6,amp_7,amp_8,amp_9,amp_10,amp_11,amp
+1762433002208,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,5791.74178
+$ cargo run --release -- --input data/walking.csv --window 100 --step 25
+JK WI-FI SENSE — OFFLINE CSI ANALYZER
+Input: "data/walking.csv"
+Window: 100 | Step: 25
+------------------------------------------------------
+Error: Invalid CSV row
+
+Caused by:
+    CSV deserialize error: record 1 (line: 1, byte: 451): invalid type: floating point `0.0`, expected a string
+[exit 1]

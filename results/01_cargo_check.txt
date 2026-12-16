@@ -1,0 +1,42 @@
+$ cargo check
+    Updating crates.io index
+     Locking 30 packages to latest compatible versions
+ Downloading crates ...
+  Downloaded anstyle-parse v1.0.1
+  Downloaded anstyle v1.0.15
+  Downloaded colorchoice v1.0.6
+  Downloaded anstream v1.0.1
+  Downloaded anstyle-query v1.1.6
+  Downloaded clap_lex v1.1.2
+  Downloaded clap_derive v4.6.9
+  Downloaded clap v4.6.10
+  Downloaded clap_builder v4.6.10
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+    Checking utf8parse v0.2.2
+   Compiling serde_core v1.0.229
+    Checking colorchoice v1.0.6
+    Checking anstyle v1.0.15
+    Checking is_terminal_polyfill v1.70.2
+    Checking anstyle-query v1.1.6
+   Compiling anyhow v1.0.105
+    Checking anstyle-parse v1.0.1
+   Compiling serde v1.0.229
+    Checking memchr v2.8.3
+   Compiling heck v0.5.0
+    Checking clap_lex v1.1.2
+    Checking strsim v0.11.1
+    Checking anstream v1.0.1
+    Checking itoa v1.0.19
+    Checking ryu v1.0.23
+    Checking clap_builder v4.6.10
+    Checking csv-core v0.1.13
+   Compiling syn v3.0.10
+    Checking csv v1.4.0
+   Compiling clap_derive v4.6.9
+   Compiling serde_derive v1.0.229
+    Checking clap v4.6.10
+    Checking wifi-human-radar v0.1.0 (~/Downloads/Code with JK/wifi-presence-radar/project/wifi-human-radar)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.27s
+[exit 0]

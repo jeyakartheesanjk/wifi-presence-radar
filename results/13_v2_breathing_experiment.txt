@@ -1,0 +1,26 @@
+$ wifi-sense-v2 --input Breathing_HP/csi.csv --breathing
+JK WI-FI SENSE V2: RANGE-DOPPLER (RustFFT)
+input "csi.csv": 11971 frames, 512 subcarriers, 0 rejected, 102.1 frames/s, fc 6345 MHz, 160 MHz
+range bin 0.234 m (0-9 m), window 128 frames (1.25 s), velocity bin 0.019 m/s, presence >= 14 dB
+----------------------------------------------------------------------------------------------
+BREATHING EXPERIMENT: 30 s windows, 15 s step, range 1-5 m, band 0.1-0.6 Hz vs 0.6-3 Hz
+frequency resolution 0.033 Hz = 2.0 breaths/min
+t=  0.0- 29.4 s | strongest at 1.17 m | peak 0.133 Hz =  8.0/min | peak / median(0.6-3 Hz)    14x
+t= 14.7- 44.8 s | strongest at 1.17 m | peak 0.100 Hz =  6.0/min | peak / median(0.6-3 Hz)     6x
+t= 29.4- 59.5 s | strongest at 1.64 m | peak 0.133 Hz =  8.0/min | peak / median(0.6-3 Hz)     6x
+t= 44.8- 74.2 s | strongest at 2.11 m | peak 0.133 Hz =  8.0/min | peak / median(0.6-3 Hz)   101x
+t= 59.5- 88.9 s | strongest at 3.04 m | peak 0.100 Hz =  6.0/min | peak / median(0.6-3 Hz)    40x
+t= 74.2-104.4 s | strongest at 3.51 m | peak 0.100 Hz =  6.0/min | peak / median(0.6-3 Hz)   130x
+[exit 0]
+$ wifi-sense-v2 --input walking_HP/csi.csv --breathing      # control: sitting, standing, walking
+JK WI-FI SENSE V2: RANGE-DOPPLER (RustFFT)
+input "csi.csv": 8227 frames, 512 subcarriers, 0 rejected, 100.6 frames/s, fc 6345 MHz, 160 MHz
+range bin 0.234 m (0-9 m), window 128 frames (1.27 s), velocity bin 0.019 m/s, presence >= 14 dB
+----------------------------------------------------------------------------------------------
+BREATHING EXPERIMENT: 30 s windows, 15 s step, range 1-5 m, band 0.1-0.6 Hz vs 0.6-3 Hz
+frequency resolution 0.033 Hz = 2.0 breaths/min
+t=  0.0- 30.4 s | strongest at 1.17 m | peak 0.100 Hz =  6.0/min | peak / median(0.6-3 Hz)   420x
+t= 15.9- 44.8 s | strongest at 1.17 m | peak 0.133 Hz =  8.0/min | peak / median(0.6-3 Hz)    13x
+t= 30.4- 59.3 s | strongest at 1.17 m | peak 0.300 Hz = 18.0/min | peak / median(0.6-3 Hz)     8x
+t= 44.9- 75.2 s | strongest at 1.17 m | peak 0.100 Hz =  6.0/min | peak / median(0.6-3 Hz)     7x
+[exit 0]

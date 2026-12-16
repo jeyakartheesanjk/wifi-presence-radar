@@ -1,0 +1,37 @@
+$ python3 inspect_csi.py walking_HP/csi.csv walking_HP/labels.csv
+columns: 2055  first 8: ['event_timeStamp', 'unix_timestamp', 'channel', 'bandwidth_MHz', 'measurement_time_repetition_ms', 'frequency_carrier_MHz', 'subcarrier_number', 'csi1-0-real']  last: csi2-511-imag
+event_timeStamp, first row: '11/06/2025 13:43:22.208'  (not an integer)
+metadata, first row: {'channel': '79', 'bandwidth_MHz': '160', 'measurement_time_repetition_ms': '10', 'frequency_carrier_MHz': '6345', 'subcarrier_number': '512'}
+frames: 8227  duration: 81.80 s  mean rate: 100.6 frames/s  median gap: 10.0 ms  max gap: 342.0 ms
+frames sharing the previous frame's timestamp: 543 (6.6%), of which identical rows: 0  -> distinct measurements, bursty host timestamps
+gaps over 15 ms: 1114
+unix time of first frame: 2025-11-06T12:43:22.208000+00:00
+always-zero subcarriers (csi1): 96 of 512, ranges: [(0, 5), (32, 32), (59, 69), (96, 96), (123, 133), (160, 160), (187, 197), (224, 224), (251, 261), (288, 288), (315, 325), (352, 352), (379, 389), (416, 416), (443, 453), (480, 480), (507, 511)]
+the script's default selection (subcarriers 0-63): 12 of 64 always zero
+mean magnitude of the non-zero subcarriers: min 2308.3617  median 4469.1669  max 8115.9060
+labels: 21 segments, 77.6 s, frame indices 0-544 -> 7.0 label frames/s vs 100.6 CSI frames/s
+label start time 1762433003789 ms vs first CSI unix time 1762433002208 ms (+1581 ms)
+$ python3 inspect_csi.py walking_LENOVO/csi.csv walking_LENOVO/labels.csv
+columns: 2055  first 8: ['event_timeStamp', 'unix_timestamp', 'channel', 'bandwidth_MHz', 'measurement_time_repetition_ms', 'frequency_carrier_MHz', 'subcarrier_number', 'csi1-0-real']  last: csi2-511-imag
+event_timeStamp, first row: '11/06/2025 13:16:55.207'  (not an integer)
+metadata, first row: {'channel': '79', 'bandwidth_MHz': '160', 'measurement_time_repetition_ms': '10', 'frequency_carrier_MHz': '6345', 'subcarrier_number': '512'}
+frames: 8443  duration: 84.87 s  mean rate: 99.5 frames/s  median gap: 10.0 ms  max gap: 342.0 ms
+frames sharing the previous frame's timestamp: 510 (6.0%), of which identical rows: 0  -> distinct measurements, bursty host timestamps
+gaps over 15 ms: 1215
+unix time of first frame: 2025-11-06T12:16:55.207000+00:00
+always-zero subcarriers (csi1): 96 of 512, ranges: [(0, 5), (32, 32), (59, 69), (96, 96), (123, 133), (160, 160), (187, 197), (224, 224), (251, 261), (288, 288), (315, 325), (352, 352), (379, 389), (416, 416), (443, 453), (480, 480), (507, 511)]
+the script's default selection (subcarriers 0-63): 12 of 64 always zero
+mean magnitude of the non-zero subcarriers: min 3049.1432  median 5811.0713  max 6847.3204
+labels: 21 segments, 80.4 s, frame indices 0-548 -> 6.8 label frames/s vs 99.5 CSI frames/s
+label start time 1762431416709 ms vs first CSI unix time 1762431415207 ms (+1502 ms)
+$ python3 inspect_csi.py Breathing_HP/csi.csv
+columns: 2055  first 8: ['event_timeStamp', 'unix_timestamp', 'channel', 'bandwidth_MHz', 'measurement_time_repetition_ms', 'frequency_carrier_MHz', 'subcarrier_number', 'csi1-0-real']  last: csi2-511-imag
+event_timeStamp, first row: '11/07/2025 08:56:54.086'  (not an integer)
+metadata, first row: {'channel': '79', 'bandwidth_MHz': '160', 'measurement_time_repetition_ms': '10', 'frequency_carrier_MHz': '6345', 'subcarrier_number': '512'}
+frames: 11971  duration: 117.21 s  mean rate: 102.1 frames/s  median gap: 10.0 ms  max gap: 176.0 ms
+frames sharing the previous frame's timestamp: 737 (6.2%), of which identical rows: 0  -> distinct measurements, bursty host timestamps
+gaps over 15 ms: 1625
+unix time of first frame: 2025-11-07T07:56:54.086000+00:00
+always-zero subcarriers (csi1): 96 of 512, ranges: [(0, 5), (32, 32), (59, 69), (96, 96), (123, 133), (160, 160), (187, 197), (224, 224), (251, 261), (288, 288), (315, 325), (352, 352), (379, 389), (416, 416), (443, 453), (480, 480), (507, 511)]
+the script's default selection (subcarriers 0-63): 12 of 64 always zero
+mean magnitude of the non-zero subcarriers: min 1358.7065  median 4988.0527  max 9176.0264
